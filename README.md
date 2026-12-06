@@ -3,7 +3,8 @@
 > Інструмент для локалізації Star Wars: Battlefront (Classic 2004) та Battlefront II (2005)
 > Localization editor for Star Wars: Battlefront (Classic 2004) and Battlefront II (2005)
 
-[![Version](https://img.shields.io/badge/Version-1.1.0-8A46C1.svg)](https://github.com/EMP-UA/BF1LocalizationTool/releases)
+[![Version](https://img.shields.io/github/v/release/EMP-UA/BF1LocalizationTool?color=8A46C1)](https://github.com/EMP-UA/BF1LocalizationTool/releases)
+[![Downloads](https://img.shields.io/github/downloads/EMP-UA/BF1LocalizationTool/total?color=8A46C1)](https://github.com/EMP-UA/BF1LocalizationTool/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-8A46C1.svg)](LICENSE)
 [![Platform: Windows 10 | 11](https://img.shields.io/badge/Platform-Windows%2010%20%7C%2011-C989F3.svg)](https://github.com/EMP-UA/BF1LocalizationTool)
 [![.NET 10](https://img.shields.io/badge/.NET-10.0-8A46C1.svg)](https://dotnet.microsoft.com/download/dotnet/10.0)
