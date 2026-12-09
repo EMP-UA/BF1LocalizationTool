@@ -822,3 +822,35 @@ height (the `HEAD` field, section 6) are a separate class of defect that
 the detector does not count. Screens that load only in battle are not
 covered by the detector; their fixes are described in sections 13–14 and
 in [`BF2_SPAWNSELECT_GAP_FIX.md`](BF2_SPAWNSELECT_GAP_FIX.md).
+
+## 16. Кінцеві титри (`ifs_credits`) / End credits (`ifs_credits`)
+
+**UA:** Скрипт `ifs_credits` задає ліву межу прямокутника рядків як
+`fTextX = (W * widescreen - textw) / 2`, де `widescreen` — 4-те значення
+`ScriptCB_GetScreenInfo` (4/3 на 1920×1080, 1.0 на 4:3), а `textw = safeW * 0.62`.
+Рядки центруються в цьому прямокутнику (`halign = hcenter`), а контейнер
+рядків повернутий навколо осі X (`rotX = 40`, `zpos = 210`), тому титри йдуть
+у перспективі з точкою сходу на центрі екрана. На 1920×1080 центр
+прямокутника — 1280 px замість 960 px: рядки зсунуті вправо й розходяться від
+точки сходу, найширший рядок обрізає правий край екрана.
+
+Патч (`CreditsCenterPatchBuilder`) замінює одну інструкцію `fnBuildScreen`:
+pc17 `MUL R7 R1 R4` → `MOVE R7 R1`, тобто `fTextX = (W - textw) / 2` за будь-якого
+співвідношення сторін. Розмір файлу не змінюється. Результат у грі
+(1920×1080): рядки по центру й сходяться до точки сходу симетрично.
+
+**EN:** The `ifs_credits` script sets the left edge of the line rectangle as
+`fTextX = (W * widescreen - textw) / 2`, where `widescreen` is the 4th value of
+`ScriptCB_GetScreenInfo` (4/3 at 1920×1080, 1.0 at 4:3) and
+`textw = safeW * 0.62`. The lines are centred inside this rectangle
+(`halign = hcenter`), and the line container is rotated around the X axis
+(`rotX = 40`, `zpos = 210`), so the credits scroll in perspective with the
+vanishing point at the screen centre. At 1920×1080 the rectangle centre is
+1280 px instead of 960 px: the lines are shifted right and diverge from the
+vanishing point, and the widest line is clipped by the right screen edge.
+
+The patch (`CreditsCenterPatchBuilder`) replaces one `fnBuildScreen`
+instruction: pc17 `MUL R7 R1 R4` → `MOVE R7 R1`, i.e. `fTextX = (W - textw) / 2`
+at any aspect ratio. The file size is unchanged. In-game result
+(1920×1080): the lines are centred and converge symmetrically to the
+vanishing point.

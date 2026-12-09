@@ -68,6 +68,34 @@ public static class GenerateAnchorFixShellCommand
             scale, includeScreenInfoProbe: false, includeBackgroundSizeFix: true);
         ShellEntryPointPatcher.ApplySplicedInstallerPatch(root, entryName, installerProto);
 
+        // UA: Центрування кінцевих титрів (ifs_credits): pc17 `MUL R7 R1 R4` -> `MOVE R7 R1`,
+        //     fTextX = (W - textw) / 2 замість (W * widescreen - textw) / 2.
+        //     BODY-чанк ifs_credits змінюється на місці (розмір той самий).
+        // EN: Centring of the end credits (ifs_credits): pc17 `MUL R7 R1 R4` -> `MOVE R7 R1`,
+        //     fTextX = (W - textw) / 2 instead of (W * widescreen - textw) / 2.
+        //     The ifs_credits BODY chunk is modified in place (the size is unchanged).
+        try
+        {
+            var creditsPlan = CreditsCenterPatchBuilder.BuildPlan(root);
+            CreditsCenterPatchBuilder.Apply(root, creditsPlan);
+            var creditsOpcode = CreditsCenterPatchBuilder.ReadCurrentOpcode(root);
+            if (creditsOpcode != LuaOpcode.Move)
+            {
+                report.Log($"UA: ПОМИЛКА перевірки титрів: pc={CreditsCenterPatchBuilder.MultiplyPc} дає {creditsOpcode}, очікувалось Move.");
+                report.Log($"EN: Credits check FAILED: pc={CreditsCenterPatchBuilder.MultiplyPc} gives {creditsOpcode}, expected Move.");
+                return null;
+            }
+
+            report.Log($"UA: Титри ({CreditsCenterPatchBuilder.ScreenName}): {creditsPlan.Label}: MUL R7 R1 R4 -> MOVE R7 R1 (центр рядків = W / 2).");
+            report.Log($"EN: Credits ({CreditsCenterPatchBuilder.ScreenName}): {creditsPlan.Label}: MUL R7 R1 R4 -> MOVE R7 R1 (line centre = W / 2).");
+        }
+        catch (InvalidDataException ex)
+        {
+            report.Log($"UA: Патч титрів НЕ застосовано: {ex.Message}");
+            report.Log($"EN: The credits patch was NOT applied: {ex.Message}");
+            return null;
+        }
+
         var after = ScriptChunkLocator.FindAll(root).Select(s => s.Name).ToList();
         report.Log($"UA: top-level 'scr_' ДО={before.Count}, ПІСЛЯ={after.Count} (очікується: без змін).");
         report.Log($"EN: top-level 'scr_' BEFORE={before.Count}, AFTER={after.Count} (expected: unchanged).");
