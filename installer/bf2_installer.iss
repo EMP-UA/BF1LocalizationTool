@@ -10,7 +10,7 @@
 ; ==============================================================================
 
 #define AppName "Star Wars: Battlefront II (Classic, 2005) Українізатор"
-#define AppVersion "1.01"
+#define AppVersion "1.02"
 #define AppPublisher "EMP_UA"
 #define AppURL "https://emp-ua.com/"
 ; Унікальний ID проєкту (GUID має починатися з ДВОХ фігурних дужок)
