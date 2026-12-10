@@ -140,13 +140,14 @@ update `RecordedDllSha256` in
 DLL — `api-ms-win-crt-runtime-l1-1-0.dll`, `api-ms-win-crt-stdio-l1-1-0.dll`,
 `api-ms-win-crt-heap-l1-1-0.dll`, `api-ms-win-crt-string-l1-1-0.dll`,
 `api-ms-win-crt-private-l1-1-0.dll` (стандартний UCRT, присутній на
-Windows 10/11), `KERNEL32.dll` і `USER32.dll` (`USER32.dll` додався у
-версії V2 фіксу — потрібен для `GetSystemMetrics`). Формат — PE32
+Windows 10/11), `KERNEL32.dll` і `USER32.dll` (`USER32.dll` потрібен для
+`GetSystemMetrics`). Формат — PE32
 (32-біт), збігається з форматом `BattlefrontII.exe`. Збірка ДЕТЕРМІНОВАНА:
-дві незалежні Zig-перезбірки з цього самого `d3d9_proxy.cpp`/`.def` на
-реальній машині користувача дали БАЙТ-У-БАЙТ однаковий файл. Поточний
+незалежні Zig-перезбірки з цього самого `d3d9_proxy.cpp`/`.def` дають
+БАЙТ-У-БАЙТ однаковий файл (це ж перевіряє workflow
+`.github/workflows/verify-d3d9-fix.yml`). Поточний
 записаний SHA-256:
-`d94edea6662a11219c7aa12ead532e762bf51927a5adb4e2af1ef4d7af938cf8`
+`d652359a9b5102352e867d54626731a6ac226841a40b5312c63088fbe07db9e4`
 (той самий, що в `MovieSubtitleD3D9FixProvenance.RecordedDllSha256`).
 
 Ці факти підтверджують коректність і відтворюваність збірки — не поведінку
@@ -162,13 +163,14 @@ symbol from `d3d9.dll`). The canonical (Zig) build's dependencies are
 `api-ms-win-crt-runtime-l1-1-0.dll`, `api-ms-win-crt-stdio-l1-1-0.dll`,
 `api-ms-win-crt-heap-l1-1-0.dll`, `api-ms-win-crt-string-l1-1-0.dll`,
 `api-ms-win-crt-private-l1-1-0.dll` (the standard UCRT, present on Windows
-10/11), `KERNEL32.dll` and `USER32.dll` (`USER32.dll` was added in fix
-version V2 — needed for `GetSystemMetrics`). Format — PE32 (32-bit),
-matching `BattlefrontII.exe`'s format. The build is DETERMINISTIC: two
-independent Zig rebuilds from this same `d3d9_proxy.cpp`/`.def` on the
-user's real machine produced a BYTE-FOR-BYTE identical file. Current
+10/11), `KERNEL32.dll` and `USER32.dll` (`USER32.dll` is needed for
+`GetSystemMetrics`). Format — PE32 (32-bit),
+matching `BattlefrontII.exe`'s format. The build is DETERMINISTIC: independent
+Zig rebuilds from this same `d3d9_proxy.cpp`/`.def` produce a BYTE-FOR-BYTE
+identical file (the `.github/workflows/verify-d3d9-fix.yml` workflow checks
+the same). Current
 recorded SHA-256:
-`d94edea6662a11219c7aa12ead532e762bf51927a5adb4e2af1ef4d7af938cf8` (the
+`d652359a9b5102352e867d54626731a6ac226841a40b5312c63088fbe07db9e4` (the
 same value as `MovieSubtitleD3D9FixProvenance.RecordedDllSha256`).
 
 These facts confirm the build's correctness and reproducibility — not its
